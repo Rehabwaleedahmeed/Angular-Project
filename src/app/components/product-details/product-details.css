@@ -1,0 +1,31 @@
+/* Product Details Page Styling */
+
+.details-card {
+  transition: box-shadow 0.3s ease;
+}
+
+.detail-image-wrapper {
+  min-height: 400px;
+}
+
+.detail-img {
+  max-height: 450px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.detail-img:hover {
+  transform: scale(1.03);
+}
+
+.price-container {
+  border-left: 4px solid var(--primary-color);
+}
+
+.fw-extrabold {
+  font-weight: 800;
+}
+
+.actions-panel {
+  border-top: 1px solid #f1f5f9;
+}

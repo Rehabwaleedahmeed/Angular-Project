@@ -1,0 +1,174 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <!-- Card Container -->
+      <div class="card border-0 shadow-lg rounded-4 bg-white overflow-hidden">
+        
+        <!-- Header Decorator -->
+        <div class="card-header-gradient p-4 text-white">
+          <div class="d-flex align-items-center gap-3">
+            <div class="icon-box rounded-circle bg-white bg-opacity-25 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+              <i class="bi bi-folder-plus fs-4"></i>
+            </div>
+            <div>
+              <h2 class="h4 mb-0 fw-bold">Add New Product</h2>
+              <p class="mb-0 text-white-50 fs-7">Create a new item in your inventory catalog</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body p-5">
+          <!-- Error Alert -->
+          @if (errorMessage()) {
+            <div class="alert alert-danger border-0 rounded-3 p-3 mb-4 d-flex align-items-center gap-2" role="alert">
+              <i class="bi bi-exclamation-circle-fill"></i>
+              <div>{{errorMessage()}}</div>
+            </div>
+          }
+
+          <!-- Form -->
+          <form #productForm="ngForm" (ngSubmit)="addProduct()" novalidate>
+            <div class="row g-4">
+              
+              <!-- Product Name -->
+              <div class="col-12">
+                <label for="name" class="form-label">Product Name</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-tag text-muted"></i></span>
+                  <input 
+                    type="text" 
+                    id="name"
+                    name="name" 
+                    class="form-control border-start-0 ps-0" 
+                    placeholder="e.g. Wireless Headset Pro"
+                    [(ngModel)]="product.name" 
+                    required 
+                    minlength="3" 
+                    #nameCtrl="ngModel"
+                    [class.is-invalid]="nameCtrl.invalid && nameCtrl.touched"
+                  />
+                  @if (nameCtrl.invalid && nameCtrl.touched) {
+                    <div class="invalid-feedback">
+                      Product name must be at least 3 characters.
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Category -->
+              <div class="col-md-6">
+                <label for="category" class="form-label">Category</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-grid text-muted"></i></span>
+                  <input 
+                    type="text" 
+                    id="category"
+                    name="category" 
+                    class="form-control border-start-0 ps-0" 
+                    placeholder="e.g. Electronics"
+                    [(ngModel)]="product.category" 
+                    required 
+                    #categoryCtrl="ngModel"
+                    [class.is-invalid]="categoryCtrl.invalid && categoryCtrl.touched"
+                  />
+                  @if (categoryCtrl.invalid && categoryCtrl.touched) {
+                    <div class="invalid-feedback">
+                      Category is required.
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Price -->
+              <div class="col-md-6">
+                <label for="price" class="form-label">Price (EGP)</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-currency-dollar text-muted"></i></span>
+                  <input 
+                    type="number" 
+                    id="price"
+                    name="price" 
+                    class="form-control border-start-0 ps-0" 
+                    placeholder="0.00"
+                    [(ngModel)]="product.price" 
+                    required 
+                    min="1" 
+                    #priceCtrl="ngModel"
+                    [class.is-invalid]="priceCtrl.invalid && priceCtrl.touched"
+                  />
+                  @if (priceCtrl.invalid && priceCtrl.touched) {
+                    <div class="invalid-feedback">
+                      Price must be a positive number.
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Image URL -->
+              <div class="col-12">
+                <label for="image" class="form-label">Image URL</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-image text-muted"></i></span>
+                  <input 
+                    type="url" 
+                    id="image"
+                    name="image" 
+                    class="form-control border-start-0 ps-0" 
+                    placeholder="https://example.com/image.jpg"
+                    [(ngModel)]="product.image" 
+                    required 
+                    #imageCtrl="ngModel"
+                    [class.is-invalid]="imageCtrl.invalid && imageCtrl.touched"
+                  />
+                  @if (imageCtrl.invalid && imageCtrl.touched) {
+                    <div class="invalid-feedback">
+                      A valid image URL is required.
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Live Preview -->
+              @if (product.image && imageCtrl.valid) {
+                <div class="col-12 mt-4">
+                  <div class="p-3 border border-dashed rounded-3 bg-light text-center">
+                    <span class="d-block text-muted mb-2 fs-7">Image Preview</span>
+                    <img 
+                      [src]="product.image" 
+                      alt="Preview" 
+                      class="img-thumbnail rounded-3" 
+                      style="max-height: 180px; object-fit: contain;"
+                      onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=600'"
+                    />
+                  </div>
+                </div>
+              }
+
+              <!-- Actions -->
+              <div class="col-12 mt-5 d-flex gap-3 justify-content-end">
+                <a routerLink="/products" class="btn btn-light px-4 py-2 rounded-pill">
+                  Cancel
+                </a>
+                <button 
+                  type="submit" 
+                  class="btn btn-gradient-primary px-4 py-2 rounded-pill d-flex align-items-center gap-2"
+                  [disabled]="productForm.invalid || isSaving()"
+                >
+                  @if (isSaving()) {
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    Saving...
+                  } @else {
+                    <i class="bi bi-check-circle-fill"></i>
+                    Save Product
+                  }
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
